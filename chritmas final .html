@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Avni ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:radial-gradient(circle at top,#5a0f18,#1b0005);
+color:white;
+overflow-x:hidden;
+}
+
+/* Snowflakes */
+.snowflake{
+position:fixed;
+top:-10px;
+color:white;
+font-size:14px;
+opacity:0.8;
+animation:fall linear infinite;
+pointer-events:none;
+z-index:999;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* Navbar */
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:20px;
+background:rgba(0,0,0,0.4);
+}
+
+nav button{
+background:transparent;
+border:2px solid #d4af37;
+color:#d4af37;
+padding:10px 25px;
+border-radius:30px;
+cursor:pointer;
+transition:0.4s;
+}
+
+nav button:hover{
+background:#d4af37;
+color:#40000a;
+}
+
+/* Pages */
+.page{
+display:none;
+min-height:100vh;
+padding:60px 20px;
+animation:fade 1s ease;
+}
+
+.page.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:46px;
+}
+
+/* Counter */
+.counter{
+margin-top:30px;
+font-size:20px;
+}
+
+/* Compliments */
+.compliment-box{
+margin-top:40px;
+text-align:center;
+}
+
+.compliment-btn{
+background:#d4af37;
+border:none;
+color:#40000a;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+}
+
+.compliment-text{
+margin-top:20px;
+font-size:18px;
+min-height:40px;
+opacity:0;
+transform:translateY(10px) scale(0.95);
+transition:0.6s;
+}
+
+.compliment-text.show{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+/* Envelope */
+.envelope-area{margin-top:80px;height:520px;}
+
+.envelope{
+width:460px;height:290px;
+background:#fdf7ef;
+margin:auto;
+border-radius:8px;
+position:relative;
+cursor:pointer;
+}
+
+.envelope::before{
+content:'';
+position:absolute;
+border-left:230px solid transparent;
+border-right:230px solid transparent;
+border-top:170px solid #e6dac8;
+top:0;left:0;
+transition:1s;
+transform-origin:top;
+}
+
+.open-envelope::before{transform:rotateX(180deg);}
+
+.letter{
+position:absolute;
+width:430px;height:400px;
+background:white;
+color:#40000a;
+left:15px;top:70px;
+padding:30px;
+border-radius:8px;
+opacity:0;
+transform:translateY(120px);
+transition:1.2s;
+overflow-y:auto;
+white-space:pre-line;
+}
+
+.open-letter{
+opacity:1;
+transform:translateY(-230px);
+}
+
+/* Slideshow */
+.slideshow{
+max-width:400px;
+margin:auto;
+position:relative;
+height:450px;
+}
+
+.slideshow img{
+width:100%;
+height:450px;
+object-fit:cover;
+border-radius:20px;
+position:absolute;
+opacity:0;
+transition:opacity 1s;
+}
+
+.slideshow img.active{opacity:1;}
+
+/* Final Page */
+.final{
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.final-text{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:32px;
+max-width:700px;
+opacity:0;
+transform:translateY(30px);
+animation:finalFade 3s forwards;
+}
+
+@keyframes finalFade{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Music Button */
+#musicBtn{
+position:fixed;
+bottom:20px;right:20px;
+background:#d4af37;
+border:none;
+color:#40000a;
+padding:12px 18px;
+border-radius:30px;
+cursor:pointer;
+z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('message')">Message</button>
+<button onclick="showPage('memories')">Memories</button>
+<button onclick="showPage('final')">One Last Thing</button>
+</nav>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">🔊 Music</button>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<h1>🎄 Merry Christmas, Avni ❤️</h1>
+<p>You came into my life and quietly made everything better.</p>
+
+<div class="counter">
+Avni has been making my life beautiful for:<br>
+<strong id="timeTogether"></strong>
+</div>
+
+<div class="compliment-box">
+<button class="compliment-btn" onclick="revealCompliment()">
+Click to reveal why I love you
+</button>
+<div class="compliment-text" id="complimentText"></div>
+</div>
+</div>
+
+<!-- MESSAGE -->
+<div id="message" class="page">
+<h1>💌 For You, Avni</h1>
+<p>Click the envelope</p>
+
+<div class="envelope-area">
+<div class="envelope" onclick="openLetter(this)">
+<div class="letter" id="typedLetter"></div>
+</div>
+</div>
+</div>
+
+<!-- MEMORIES -->
+<div id="memories" class="page">
+<h1>📸 Memories with You</h1>
+
+<div class="slideshow">
+<img src="photo1.jpg" class="active">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="page final">
+<div class="final-text">
+Avni, if I had to choose again,<br>
+I’d still choose you.<br><br>
+Always.
+</div>
+</div>
+
+<script>
+/* Navigation */
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* Music */
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+let playing=false;
+
+function toggleMusic(){
+if(!playing){
+music.play(); playing=true;
+musicBtn.innerText="🔇 Music";
+}else{
+music.pause(); playing=false;
+musicBtn.innerText="🔊 Music";
+}
+}
+
+document.body.addEventListener("click",()=>{
+if(!playing){
+music.play(); playing=true;
+musicBtn.innerText="🔇 Music";
+}
+},{once:true});
+
+/* Relationship Counter */
+const startDate=new Date("2025-08-18T00:00:00");
+setInterval(()=>{
+const now=new Date();
+let diff=now-startDate;
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor(diff/(1000*60*60))%24;
+let m=Math.floor(diff/(1000*60))%60;
+let s=Math.floor(diff/1000)%60;
+timeTogether.innerHTML=`${d} days ${h} hrs ${m} mins ${s} secs`;
+},1000);
+
+/* Typing Letter */
+const text=`My Dear Avni ❤️
+
+You are the best thing that has ever happened to me.
+You make my normal days special
+and my bad days better just by being you.
+
+Every smile of yours,
+every moment with you,
+feels like home.
+
+Merry Christmas, Avni.
+I love you — always.`;
+
+let typed=false;
+
+function openLetter(el){
+el.classList.toggle("open-envelope");
+const letter=document.getElementById("typedLetter");
+letter.classList.toggle("open-letter");
+
+if(!typed){
+typed=true;
+let i=0;
+letter.innerHTML="";
+const typing=setInterval(()=>{
+letter.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length) clearInterval(typing);
+},40);
+}
+}
+
+/* Slideshow */
+let slides=document.querySelectorAll(".slideshow img");
+let index=0;
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3000);
+
+/* Compliments */
+const compliments=[
+"You make me feel calm just by being around.",
+"You always make my bad days better.",
+"You are the most genuine person I know.",
+"You make ordinary moments special.",
+"Being with you feels like home."
+];
+
+let cIndex=0;
+function revealCompliment(){
+const box=document.getElementById("complimentText");
+box.classList.remove("show");
+setTimeout(()=>{
+box.innerText = cIndex < compliments.length
+? compliments[cIndex++]
+: "That’s just a few… there’s so much more ❤️";
+box.classList.add("show");
+},200);
+}
+
+/* Snowflakes */
+for(let i=0;i<30;i++){
+let snow=document.createElement("div");
+snow.className="snowflake";
+snow.innerHTML="❄";
+snow.style.left=Math.random()*100+"vw";
+snow.style.animationDuration=5+Math.random()*5+"s";
+snow.style.fontSize=10+Math.random()*15+"px";
+document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
